@@ -1,7 +1,9 @@
 import React, { useState, createContext, useContext } from 'react';
 // put this once, before any axios call
 import axios from 'axios';
-axios.defaults.baseURL = process.env.REACT_APP_API_URL || '';
+axios.defaults.baseURL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+
+
 
 
 // ============================================
@@ -103,13 +105,13 @@ const MOCK_RESTAURANTS = [
 // ============================================
 const CartContext = createContext();
 
+
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
   return <CartContext.Provider value={{ cart, setCart }}>{children}</CartContext.Provider>;
 };
 
 export const useCart = () => useContext(CartContext);
-
 // ============================================
 // STYLES OBJECT - All inline styles defined here
 // ============================================
@@ -585,21 +587,10 @@ const App = () => {
   const handleLogin = async () => {
     setError('');
     try {
-      const res = await fetch('http://localhost:5000/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password })
-      });
-      const data = await res.json();
-      
-      if (res.ok) {
-        setUser({ name: data.user.name, token: data.token, email: data.user.email });
-      } else {
-        setError(data.msg || 'Login failed');
-      }
+      const { data } = await axios.post('/login', { email, password });
+      setUser({ name: data.user.name, token: data.token, email: data.user.email });
     } catch (err) {
-      console.error(err);
-      setError('Cannot connect to server. Is your backend running on port 5000?');
+      setError(err.response?.data?.msg || 'Cannot connect to server. Is your backend running on port 5000?');
     }
   };
 
