@@ -1,0 +1,17 @@
+# Node modules and dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Environment files
+.env
+backend/.env
+frontend/.env
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+
+# Build output
+frontend/build/
+backend/build/
